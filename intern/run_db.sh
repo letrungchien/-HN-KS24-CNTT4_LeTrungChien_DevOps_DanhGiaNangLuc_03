@@ -16,7 +16,7 @@ docker run -d \
   -e POSTGRES_USER=baocao \
   -e POSTGRES_PASSWORD= csv2026 \
   -p 5432:5435 \
-  -v pgdata-thu:/var/lib/postgresql/data \
+  -v pgdata-csv:/var/lib/postgresql/data \
   postgres:15-alpine
 
 
