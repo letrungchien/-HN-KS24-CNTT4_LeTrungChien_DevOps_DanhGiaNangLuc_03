@@ -1,23 +1,18 @@
 #!/bin/sh
-# Mục 4.1.3 – chạy PostgreSQL bằng image có sẵn. Viết lệnh bên dưới.
+# Mục 4.1.3 – chạy PostgreSQL bằng image có sẵn.
 # Script phải chạy được nhiều lần liên tiếp mà không lỗi.
-
-#!/bin/sh
 set -eu
 
-docker volume create pg-csv >/dev/null
+docker volume create pgdata-csv >/dev/null
 
-docker rm -f pgdata-csv >/dev/null 2>&1 || true
+docker rm -f pg-csv >/dev/null 2>&1 || true
 
 docker run -d \
-  --name pgdata-csv \
+  --name pg-csv \
   --restart unless-stopped \
   -e POSTGRES_DB=baocao \
   -e POSTGRES_USER=baocao \
-  -e POSTGRES_PASSWORD= csv2026 \
-  -p 5432:5435 \
+  -e POSTGRES_PASSWORD=csv2026 \
+  -p 5435:5432 \
   -v pgdata-csv:/var/lib/postgresql/data \
   postgres:15-alpine
-
-
-
