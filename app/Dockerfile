@@ -20,3 +20,4 @@ ENV APP_VERSION=${APP_VERSION}
 USER 1001
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/shoplite.jar"]
+

@@ -39,3 +39,4 @@ jobs:
         with:
           name: shoplite-build
           path: app/build/libs/shoplite.jar
+
